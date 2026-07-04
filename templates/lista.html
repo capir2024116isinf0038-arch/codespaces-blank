@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="/novo">
+    <button>➕ Novo Livro</button>
+</a>
+
+<hr>
+
+{% if livros and livros|length > 0 %}
+
+    {% for livro in livros %}
+
+    <div class="livro">
+
+        <h2>{{ livro.titulo }}</h2>
+
+        <p><strong>Autor:</strong> {{ livro.autor }}</p>
+        <p><strong>Editora:</strong> {{ livro.editora }}</p>
+        <p><strong>Ano:</strong> {{ livro.ano }}</p>
+
+        <p><strong>Categoria:</strong> {{ livro.categoria.nome }}</p>
+
+        <p>{{ livro.descricao }}</p>
+
+        <br>
+
+        <a href="/editar/{{ livro.id }}">✏️ Editar</a>
+        <a href="/excluir/{{ livro.id }}">🗑️ Excluir</a>
+
+        <hr>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <h2>Nenhum livro cadastrado ainda.</h2>
+
+{% endif %}
+
+{% endblock %}
